@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@authgear/web": "5.1.0",
+    "@authgear/web": "7.2.0",
     "vue": "^3.5.40",
     "vue-router": "5.2.0"
   },
