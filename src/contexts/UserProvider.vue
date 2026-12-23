@@ -8,7 +8,7 @@ import {
   Ref,
   toRefs,
 } from "vue";
-import authgear from "@authgear/web";
+import authgear, { SessionState } from "@authgear/web";
 
 export interface UserContextValue {
   isLoggedIn: Ref<boolean>;
@@ -19,7 +19,11 @@ export const UserStateSymbol: InjectionKey<UserContextValue> =
 
 export default defineComponent({
   setup() {
-    const isLoggedIn = ref(false);
+    // The app mounts after configure() resolves, so start from the current
+    // state: the delegate below is set too late to see a restored session.
+    const isLoggedIn = ref(
+      authgear.sessionState === SessionState.Authenticated
+    );
 
     const state: UserContextValue = {
       isLoggedIn,
