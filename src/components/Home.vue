@@ -42,19 +42,19 @@ const startLogin = () => {
     );
 };
 
-const logout = () => {
-  authgear
-    .logout({
-      redirectURI: "http://localhost:4000/",
-    })
-    .then(
-      () => {
-        greetingMessage.value = "";
-      },
-      (err) => {
-        console.error(err);
-      }
-    );
+const logout = async () => {
+  try {
+    // force: clear the local session even if revoking the token fails.
+    await authgear.logout({
+      force: true,
+      redirectURI: window.location.origin + "/",
+    });
+  } catch (err) {
+    console.error(err);
+  } finally {
+    // Logout does not navigate. Reload at "/" so the page starts logged out.
+    window.location.replace("/");
+  }
 };
 
 const userSetting = async () => {
